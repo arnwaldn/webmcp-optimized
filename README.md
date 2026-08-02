@@ -1,3 +1,29 @@
+# WebMCP — optimized fork
+
+> **This is a fork.** The original project is
+> **[jasonjmcghee/webmcp](https://github.com/jasonjmcghee/webmcp)** by
+> **Jason McGhee**, MIT licensed. All credit for the idea and for the original
+> implementation goes to him, and his copyright notice is kept unchanged in
+> [LICENSE](./LICENSE).
+>
+> **What this fork adds**, and nothing else: the monolithic
+> `websocket-server.js` is split into nine focused modules — `cli`, `config`,
+> `daemon`, `http-server`, `server`, `tokens`, `webmcp`, `websocket-server`
+> and `ws-bridge` — and a test suite is added covering configuration, the
+> HTTP server, tokens and the WebSocket bridge. Behaviour is unchanged.
+>
+> Fork maintained by [Arnaud Porcel](https://github.com/arnwaldn).
+>
+> **Looking for the standard?** The idea has since moved to the W3C:
+> [webmachinelearning/webmcp](https://github.com/webmachinelearning/webmcp).
+> Neither the original nor this fork is compliant with that specification.
+
+---
+
+## The original README, by Jason McGhee
+
+_Everything below this line is the author's own text, kept as written._
+
 _Added For Clarification: February 12th, 2026_
 
 ---

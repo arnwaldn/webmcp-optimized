@@ -1,14 +1,11 @@
 {
-  "name": "@jason.today/webmcp",
+  "name": "webmcp-optimized",
   "version": "0.1.13",
-  "description": "WebSocket-based Model Context Protocol implementation",
+  "description": "Refactored fork of WebMCP by Jason McGhee — modular server and test suite.",
   "main": "src/websocket-server.js",
-  "bin": {
-    "@jason.today/webmcp": "./build/index.js"
-  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jasonjmcghee/webmcp.git"
+    "url": "git+https://github.com/arnwaldn/webmcp-optimized.git"
   },
   "author": "Jason McGhee",
   "scripts": {
@@ -34,5 +31,8 @@
   "files": [
     "build/",
     "src/"
+  ],
+  "contributors": [
+    "Arnaud Porcel <https://github.com/arnwaldn>"
   ]
 }
