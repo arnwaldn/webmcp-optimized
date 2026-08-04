@@ -6,17 +6,77 @@
 > implementation goes to him, and his copyright notice is kept unchanged in
 > [LICENSE](./LICENSE).
 >
-> **What this fork adds**, and nothing else: the monolithic
-> `websocket-server.js` is split into nine focused modules — `cli`, `config`,
-> `daemon`, `http-server`, `server`, `tokens`, `webmcp`, `websocket-server`
-> and `ws-bridge` — and a test suite is added covering configuration, the
-> HTTP server, tokens and the WebSocket bridge. Behaviour is unchanged.
->
 > Fork maintained by [Arnaud Porcel](https://github.com/arnwaldn).
 >
 > **Looking for the standard?** The idea has since moved to the W3C:
 > [webmachinelearning/webmcp](https://github.com/webmachinelearning/webmcp).
 > Neither the original nor this fork is compliant with that specification.
+
+## What this fork changes
+
+Forked from upstream commit
+[`d3a4427`](https://github.com/jasonjmcghee/WebMCP/commit/d3a4427). Every change
+is in `src/`. The browser widget (`src/webmcp.js`) and the demo page
+(`index.html`) are untouched, and so is the wire protocol.
+
+**1. `src/websocket-server.js` split — 1531 → 161 lines.** One file held the CLI,
+the daemon lifecycle, the HTTP layer and the WebSocket bridge; it now holds only
+the wiring between them. What came out of it:
+
+| Module | Lines | Responsibility |
+|---|---:|---|
+| `src/cli.js` | 122 | argument parsing, MCP-client config generation |
+| `src/daemon.js` | 78 | detaching, PID file, shutdown |
+| `src/http-server.js` | 24 | HTTP server and CORS headers |
+| `src/ws-bridge.js` | 682 | channels, registration, request routing |
+
+`src/config.js`, `src/tokens.js` and `src/server.js` already existed upstream and
+kept their names — they were not created here.
+
+**2. `src/server.js` deduplicated — 693 → 368 lines.** Seven near-identical
+response handlers (`toolResponse`, `promptResponse`, `resourceResponse`,
+`samplingResponse`, `listToolsResponse`, `listPromptsResponse`,
+`listResourcesResponse`) collapsed into a single dispatcher driven by a
+`RESPONSE_EXTRACTORS` map, with a matching `NOTIFICATION_HANDLERS` map for the
+three list-changed notifications.
+
+**3. One deliberate behaviour change: CORS is no longer `*`.** Upstream answered
+every origin with `Access-Control-Allow-Origin: *`. This fork answers
+`http://localhost`, overridable through the `WEBMCP_CORS_ORIGINS` environment
+variable. This is the only intended behavioural difference from upstream.
+
+**4. Failure handling.** Requests still pending on a WebSocket that drops are now
+rejected immediately instead of hanging until their timeout
+(`rejectPendingForWs`), all pending requests are drained on shutdown
+(`drainPendingRequests`), and the MCP-side reconnect uses exponential backoff
+with jitter (1 s → 30 s cap) in place of a fixed 5 s retry.
+
+**5. Tests — 25, where upstream shipped none.** `node:test`, no test-framework
+dependency:
+
+| File | Tests | Covers |
+|---|---:|---|
+| `test/config.test.js` | 7 | channel-name formatting, config read/write |
+| `test/tokens.test.js` | 6 | token generation and lifecycle |
+| `test/http-server.test.js` | 4 | CORS headers, preflight, default origin |
+| `test/ws-bridge.test.js` | 8 | token-gated connections, tool registration and call forwarding, over real sockets |
+
+### Reproducing these numbers
+
+Upstream history is preserved in this repository, so the before/after is
+checkable locally:
+
+```bash
+npm install && npm test                            # 25 pass, 0 fail
+
+git show d3a4427:src/websocket-server.js | wc -l   # 1531
+git show d3a4427:src/server.js           | wc -l   #  693
+wc -l src/websocket-server.js src/server.js        #  161, 368
+```
+
+Note that `npm run start-*` and the installation instructions below still refer to
+the upstream package published on npm. This fork is not published to npm; run it
+from a clone.
 
 ---
 
