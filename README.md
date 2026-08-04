@@ -74,9 +74,10 @@ git show d3a4427:src/server.js           | wc -l   #  693
 wc -l src/websocket-server.js src/server.js        #  161, 368
 ```
 
-Note that `npm run start-*` and the installation instructions below still refer to
-the upstream package published on npm. This fork is not published to npm; run it
-from a clone.
+To run it: the installation instructions below are Jason's and point at the
+package he publishes on npm (`@jason.today/webmcp`). This fork is not published
+to npm — clone it and use the `npm run start-*` scripts, which run the local
+`src/` directly.
 
 ---
 
