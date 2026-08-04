@@ -1,4 +1,8 @@
 # Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+#
+# Kept from upstream, unchanged: it launches the package Jason McGhee publishes
+# on npm (@jason.today/webmcp), not this fork. This fork is not published to
+# npm — run it from a clone.
 
 startCommand:
   type: stdio

@@ -1,6 +1,7 @@
 {
   "name": "webmcp-optimized",
   "version": "0.1.13",
+  "private": true,
   "description": "Refactored fork of WebMCP by Jason McGhee — modular server and test suite.",
   "main": "src/websocket-server.js",
   "repository": {

@@ -5,6 +5,3 @@ build
 sandbox
 .idea
 .DS_Store
-
-# ATUM Audit
-audit_store/
